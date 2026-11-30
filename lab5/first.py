@@ -22,7 +22,7 @@ def read_csv(
 ) -> list[dict[str, str | int | bool]]:
     reader = csv.DictReader(csv_stream)
     if reader.fieldnames != fieldnames:
-        raise ValueError(f"Неверные заголовки: {reader.fieldnames}")
+        raise ValueError(f"Invalid headers: {reader.fieldnames}")
 
     records = []
     for i, row in enumerate(reader, start=2):
@@ -38,7 +38,7 @@ def read_csv(
                 "remote": _parse_bool(row["remote"]),
             }
         except (KeyError, ValueError) as e:
-            raise ValueError(f"Строка {i}: {e}") from e
+            raise ValueError(f"Row {i}: {e}") from e
         records.append(record)
 
     return records
